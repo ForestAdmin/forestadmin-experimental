@@ -168,7 +168,7 @@ describe('Utils > TypeConverter', () => {
     const presence = ['Present', 'Missing'] as const;
     const equality = ['Equal', 'NotEqual', 'In', 'NotIn'] as const;
     const orderables = ['LessThan', 'GreaterThan'] as const;
-    const strings = ['Like', 'ILike', 'NotContains', 'Contains'] as const;
+    const strings = ['Like', 'ILike', 'NotContains', 'NotIContains', 'Contains'] as const;
 
     it.each([
       // Primitive type

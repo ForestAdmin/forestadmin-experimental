@@ -175,6 +175,12 @@ export default class QueryConverter {
         return `NOT CONTAINS(${fieldPath}, ${paramName})`;
       }
 
+      case 'NotIContains': {
+        const paramName = this.addParameter(value);
+
+        return `NOT CONTAINS(LOWER(${fieldPath}), LOWER(${paramName}))`;
+      }
+
       case 'StartsWith': {
         const paramName = this.addParameter(value);
 

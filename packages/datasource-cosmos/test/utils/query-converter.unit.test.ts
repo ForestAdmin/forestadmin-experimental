@@ -301,6 +301,18 @@ describe('QueryConverter', () => {
         });
       });
 
+      describe('NotIContains operator', () => {
+        it('should generate case-insensitive NOT CONTAINS check', () => {
+          const condition = new ConditionTreeLeaf('description', 'NotIContains', 'SPAM');
+          const result = converter.getSqlQuerySpec(condition);
+
+          expect(result.query).toBe(
+            'SELECT c FROM c WHERE NOT CONTAINS(LOWER(c.description), LOWER(@param0))',
+          );
+          expect(result.parameters).toEqual([{ name: '@param0', value: 'SPAM' }]);
+        });
+      });
+
       describe('StartsWith operator', () => {
         it('should generate STARTSWITH check', () => {
           const condition = new ConditionTreeLeaf('email', 'StartsWith', 'admin');
