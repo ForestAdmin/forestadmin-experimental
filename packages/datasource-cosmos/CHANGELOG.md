@@ -1,3 +1,10 @@
+# [1.11.0](https://github.com/ForestAdmin/forestadmin-experimental/compare/datasource-cosmos@1.10.0...datasource-cosmos@1.11.0) (2026-12-10)
+
+
+### Features
+
+* **cosmo ds:** add isensitive not contains operator ([#227](https://github.com/ForestAdmin/forestadmin-experimental/issues/227)) ([b25c21b](https://github.com/ForestAdmin/forestadmin-experimental/commit/b25c21b8d0577cd38833004c9bb33af8ec68ed65))
+
 # [1.10.0](https://github.com/ForestAdmin/forestadmin-experimental/compare/datasource-cosmos@1.9.0...datasource-cosmos@1.10.0) (2026-10-29)
 
 
