@@ -177,7 +177,7 @@ export default class TypeConverter {
 
     if (typeof columnType === 'string') {
       const orderables: Operator[] = ['LessThan', 'GreaterThan'];
-      const strings: Operator[] = ['Like', 'ILike', 'NotContains', 'Contains'];
+      const strings: Operator[] = ['Like', 'ILike', 'NotContains', 'NotIContains', 'Contains'];
 
       if (['Boolean', 'Enum'].includes(columnType)) {
         result.push(...equality);

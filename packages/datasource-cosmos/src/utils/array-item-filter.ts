@@ -120,6 +120,12 @@ export default class ArrayItemFilter {
           typeof value === 'string' &&
           fieldValue.toLowerCase().includes(value.toLowerCase())
         );
+      case 'NotIContains':
+        return (
+          typeof fieldValue === 'string' &&
+          typeof value === 'string' &&
+          !fieldValue.toLowerCase().includes(value.toLowerCase())
+        );
       case 'Like':
       case 'ILike':
         // Simple wildcard matching (% for any characters, _ for single character)
