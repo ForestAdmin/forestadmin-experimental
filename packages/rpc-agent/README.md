@@ -143,11 +143,12 @@ gateway
 
 # Audit trail
 
-The gateway already audits the creations, updates and deletions it sends to the RPC agent. Set the `auditTrail` option on the RPC agent too when its smart actions call `context.auditTrail.record()`:
+The gateway audits the creations, updates and deletions it sends to the RPC agent, so `auditTrail` must be set on the gateway: the RPC agent does not audit them, even with its own `auditTrail` option. Set the `auditTrail` option on the RPC agent too when its smart actions call `context.auditTrail.record()`:
 
 - `connectionString`, `schema` and `tableName` must be the same as on the gateway, as the History tab only reads the gateway's audit table.
-- `redact` is not inherited from the gateway: repeat it on the RPC agent.
-- `context.auditTrail.record()` must be given the collection names known by the gateway. If the gateway renames fields, the entries recorded by the RPC agent keep the RPC agent's names.
+- `redact` is not inherited from the gateway. Set it on the RPC agent too, with the field names of the RPC agent: a name given by a rename on the gateway matches nothing there.
+- `critical` has no effect on the RPC agent: set it on the gateway.
+- `context.auditTrail.record()` must be given the collection names known by the gateway. If the gateway renames fields, the entries recorded by the RPC agent keep the RPC agent's names. If it renames the collection, use its new name in `redact` too, with the field names given to `record()`.
 
 # Deal with disableSearch customization
 
