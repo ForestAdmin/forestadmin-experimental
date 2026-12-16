@@ -141,6 +141,14 @@ gateway
   .use(reconciliateRpc);
 ```
 
+# Audit trail
+
+The gateway already audits the creations, updates and deletions it sends to the RPC agent. Set the `auditTrail` option on the RPC agent too when its smart actions call `context.auditTrail.record()`:
+
+- `connectionString`, `schema` and `tableName` must be the same as on the gateway, as the History tab only reads the gateway's audit table.
+- `redact` is not inherited from the gateway: repeat it on the RPC agent.
+- `context.auditTrail.record()` must be given the collection names known by the gateway. If the gateway renames fields, the entries recorded by the RPC agent keep the RPC agent's names.
+
 # Deal with disableSearch customization
 
 To make `disableSearch` customization work on the gateway, you should use [the provided plugin](../datasource-rpc/README.md#deal-with-disablesearch-on-rpc-collections)

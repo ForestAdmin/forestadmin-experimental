@@ -59,6 +59,12 @@ export default class RpcAgent<S extends TSchema = TSchema> extends Agent<S> {
     return makeRpcRoutes(dataSource, this.options, services, this as RpcAgent<any>);
   }
 
+  // The gateway already audits the writes it sends over RPC: installing the hooks here too would
+  // duplicate their entries. Only `context.auditTrail.record()` needs the store.
+  protected override installAuditTrail(): void {
+    this.nocodeCustomizer.use(async () => this.options.auditTrail.store.init?.());
+  }
+
   override async sendSchema(dataSource: DataSource): Promise<void> {
     this._buildedSchema = this.buildSchema(dataSource);
     this.options.logger('Info', 'RPC agent schema computed from datasource and cached.');

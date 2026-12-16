@@ -145,3 +145,22 @@ describe('RpcAgent.buildSchema', () => {
     expect(schema.rpc_relations).toEqual({});
   });
 });
+
+describe('RpcAgent.installAuditTrail', () => {
+  it('prepares the store without auditing the writes the gateway already audits', async () => {
+    const agent = createAgent();
+    const init = jest.fn();
+    const use = jest.fn();
+    Object.assign(agent, {
+      options: { auditTrail: { store: { init } } },
+      nocodeCustomizer: { use },
+    });
+
+    (agent as unknown as { installAuditTrail: () => void }).installAuditTrail();
+    const customizer = { collections: [{ addInternalHook: jest.fn() }] };
+    await use.mock.calls[0][0](customizer);
+
+    expect(init).toHaveBeenCalledTimes(1);
+    expect(customizer.collections[0].addInternalHook).not.toHaveBeenCalled();
+  });
+});
