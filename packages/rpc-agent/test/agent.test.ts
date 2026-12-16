@@ -277,7 +277,10 @@ describe('RpcAgent audit trail', () => {
     await accounts.delete(caller, new Filter({}));
 
     expect(store.insertPendingBatch).not.toHaveBeenCalled();
-    expect(logger).toHaveBeenCalledWith('Info', expect.stringContaining('audited by the gateway'));
+    expect(logger).toHaveBeenCalledWith(
+      'Info',
+      expect.stringContaining('Set auditTrail on the gateway'),
+    );
   });
 
   it('fails to start when the store can not be prepared', async () => {
