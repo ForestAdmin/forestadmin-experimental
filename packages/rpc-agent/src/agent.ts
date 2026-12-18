@@ -60,8 +60,8 @@ export default class RpcAgent<S extends TSchema = TSchema> extends Agent<S> {
   }
 
   // The gateway already audits the writes it sends over RPC: installing the hooks here too would
-  // duplicate their entries. The agent still prepares the store, which `context.auditTrail.record()`
-  // writes to.
+  // duplicate their entries. The agent still prepares the store, which
+  // `context.auditTrail.record()` writes to.
   protected override installAuditTrail(): void {
     this.options.logger(
       'Info',
