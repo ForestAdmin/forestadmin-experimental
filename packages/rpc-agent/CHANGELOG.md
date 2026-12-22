@@ -1,3 +1,11 @@
+# [2.12.0](https://github.com/ForestAdmin/forestadmin-experimental/compare/rpc-agent@2.11.0...rpc-agent@2.12.0) (2026-12-22)
+
+
+### Features
+
+* **cosmo ds:** add isensitive not contains operator ([#227](https://github.com/ForestAdmin/forestadmin-experimental/issues/227)) ([b25c21b](https://github.com/ForestAdmin/forestadmin-experimental/commit/b25c21b8d0577cd38833004c9bb33af8ec68ed65))
+* **rpc agent:** support recording audit trail changes from smart actions ([#228](https://github.com/ForestAdmin/forestadmin-experimental/issues/228)) ([e5e0c14](https://github.com/ForestAdmin/forestadmin-experimental/commit/e5e0c14e21cf4b0db8578dc5633f6d8ccc749454))
+
 # [2.11.0](https://github.com/ForestAdmin/forestadmin-experimental/compare/rpc-agent@2.10.1...rpc-agent@2.11.0) (2026-10-26)
 
 
