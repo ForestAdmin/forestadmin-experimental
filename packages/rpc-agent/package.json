@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@koa/router": "^12.0.0",
-    "@forestadmin/agent": "^1.123.0",
+    "@forestadmin/agent": "^1.123.1",
     "@forestadmin/datasource-customizer": "^1.78.0",
     "@forestadmin/datasource-toolkit": "^1.56.2"
   },

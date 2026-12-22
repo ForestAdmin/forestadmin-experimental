@@ -650,13 +650,13 @@
     express "^4.17.1"
     fastify-plugin "^3.0.0"
 
-"@forestadmin/agent-client@1.23.0":
-  version "1.23.0"
-  resolved "https://registry.yarnpkg.com/@forestadmin/agent-client/-/agent-client-1.23.0.tgz#d44dab0494893368212519666724cdd32e254b4b"
-  integrity sha512-cq8xokFMuviJzkNTB5cH2C0FWsnvPA+RTfpYUfwWN7WqIb0CJ24akO+ZyuQc2DgRraTyy/wJz7AR6IPgLBIB/w==
+"@forestadmin/agent-client@1.24.0":
+  version "1.24.0"
+  resolved "https://registry.yarnpkg.com/@forestadmin/agent-client/-/agent-client-1.24.0.tgz#01d1125442f9e3a6f462fe394f747050918a068d"
+  integrity sha512-Xui9CMj88R3niAxzKldjChEKvV28hgVAhJ47rvIevfY/GsCJZTtO4lUstLb6SjjNYyzXgaHuN0sQgMBEKP/b6Q==
   dependencies:
     "@forestadmin/datasource-toolkit" "1.59.0"
-    "@forestadmin/forestadmin-client" "1.50.1"
+    "@forestadmin/forestadmin-client" "1.51.0"
     inflected "^1.1.6"
     jsonapi-serializer "^3.6.9"
     superagent "^10.3.0"
@@ -721,17 +721,17 @@
     superagent "^8.0.6"
     uuid "^9.0.0"
 
-"@forestadmin/agent@^1.123.0":
-  version "1.123.0"
-  resolved "https://registry.yarnpkg.com/@forestadmin/agent/-/agent-1.123.0.tgz#24ff07c0e3202b9458877c5c607d5995c7b8015a"
-  integrity sha512-qcDr6WNY1+Pp4Wc86Gxu51GTMhMy9PrlKIAwDQKKdcau2Tw+tYQWtpZg84Ary3I4waEkk8jHx9+CbHNLGGR7oQ==
+"@forestadmin/agent@^1.123.1":
+  version "1.123.1"
+  resolved "https://registry.yarnpkg.com/@forestadmin/agent/-/agent-1.123.1.tgz#e630eb963030c1e46a90f36b17b6ec1970cefbc6"
+  integrity sha512-EIQkFid/ZMAetx/M8FjQFkej0PINmKym0beYICmhPPJ8TBYf+Ap+T06xxxKQ5ZhAVEL7mOROUKxi/ytTjVE0xw==
   dependencies:
     "@fast-csv/format" "^4.3.5"
     "@forestadmin/agent-toolkit" "1.2.1"
     "@forestadmin/datasource-customizer" "1.78.0"
     "@forestadmin/datasource-toolkit" "1.59.0"
-    "@forestadmin/forestadmin-client" "1.50.1"
-    "@forestadmin/mcp-server" "1.32.2"
+    "@forestadmin/forestadmin-client" "1.51.0"
+    "@forestadmin/mcp-server" "1.32.3"
     "@koa/bodyparser" "^6.0.0"
     "@koa/cors" "^5.0.0"
     "@koa/router" "^13.1.0"
@@ -989,10 +989,10 @@
     openid-client "^5.7.1"
     superagent "^10.2.3"
 
-"@forestadmin/forestadmin-client@1.50.1":
-  version "1.50.1"
-  resolved "https://registry.yarnpkg.com/@forestadmin/forestadmin-client/-/forestadmin-client-1.50.1.tgz#2935c11b043831fb264f8797d747f4368509e99c"
-  integrity sha512-6OdTXFp8Ryaf5FqlmYotvUHMv3A9xAhBYav626b3RjUcmgGOHu0jP84goJysZemRTcFCTw51xd6cb+c6G/EhMw==
+"@forestadmin/forestadmin-client@1.51.0":
+  version "1.51.0"
+  resolved "https://registry.yarnpkg.com/@forestadmin/forestadmin-client/-/forestadmin-client-1.51.0.tgz#3ff8f60b386c1501ade3c355a0dcee6df5954a88"
+  integrity sha512-8OVy+lPLPp+jrCMrzap0T9OOXgjMnmMAw2PqdCLrYnO2b2vZ2D1wbCNnDINk04x22IJA5LNB6IORvQ2EH1nRkw==
   dependencies:
     eventsource "2.0.2"
     json-api-serializer "^2.6.6"
@@ -1001,13 +1001,13 @@
     openid-client "^5.7.1"
     superagent "^10.3.0"
 
-"@forestadmin/mcp-server@1.32.2":
-  version "1.32.2"
-  resolved "https://registry.yarnpkg.com/@forestadmin/mcp-server/-/mcp-server-1.32.2.tgz#2cd6a1b88b367913de0e0ed146ca28f022daf2e3"
-  integrity sha512-L0rj/r9eMARYAdBgNwzw12PBBNgu5L1X8uAdsH9Tj5iUVBhuq31RH0kgeIdm9Vr2X6kEDbbuDWFhk+X6KkVVVQ==
+"@forestadmin/mcp-server@1.32.3":
+  version "1.32.3"
+  resolved "https://registry.yarnpkg.com/@forestadmin/mcp-server/-/mcp-server-1.32.3.tgz#952bf974bd2716da93f703a8785fa8f8b1abfab0"
+  integrity sha512-Dng9j89rmnvHN3wVFGMwaKfy9bjMe5ubYQInOP8LqL5pRQx97OctLKdk3aG3i6uf+/ogYfh/wUTlLZOsjDHLwg==
   dependencies:
-    "@forestadmin/agent-client" "1.23.0"
-    "@forestadmin/forestadmin-client" "1.50.1"
+    "@forestadmin/agent-client" "1.24.0"
+    "@forestadmin/forestadmin-client" "1.51.0"
     "@modelcontextprotocol/sdk" "^1.31.0"
     cors "^2.8.5"
     express "^5.2.1"
