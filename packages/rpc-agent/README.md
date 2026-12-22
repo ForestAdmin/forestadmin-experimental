@@ -147,9 +147,10 @@ The gateway audits the creations, updates and deletions it sends to the RPC agen
 
 - `connectionString`, `schema` and `tableName` must be the same as on the gateway, as the History tab only reads the gateway's audit table.
 - `redact` is not inherited from the gateway: set it on the RPC agent too. The names it takes depend on the collection given to `record()`:
-  - when the RPC agent has a collection of that name, use its field names, after the renames made on the RPC agent.
+  - when the RPC agent has a collection of that name, use its field names before the renames made on the RPC agent.
   - when only the gateway knows that name, because it renames the collection, use that name with the field names exactly as given to `record()`.
 - `critical` has no effect on the RPC agent: set it on the gateway.
+- Creations, updates and deletions made by the RPC agent's own smart actions through `context.collection` are not audited: declare them with `context.auditTrail.record()`.
 - `context.auditTrail.record()` must be given the collection names known by the gateway. Entries are stored under the same field names as `redact` takes above, never under those given by a rename on the gateway.
 
 # Deal with disableSearch customization

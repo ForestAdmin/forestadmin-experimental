@@ -205,7 +205,7 @@ describe('RpcAgent audit trail', () => {
     }
   }
 
-  const setup = async (init = jest.fn()) => {
+  const setup = async ({ init = jest.fn(), redact = undefined, renameStatus = false } = {}) => {
     const store = {
       init,
       insertPendingBatch: jest.fn(async (entries: unknown[]) => entries.map((_, index) => index)),
@@ -217,7 +217,7 @@ describe('RpcAgent audit trail', () => {
       envSecret: '61a31971206f285c3e8eb8f3ee420175eb004bfa9fa24846dde6d5dd438e3991',
       isProduction: false,
       logger,
-      auditTrail: { connectionString: 'sqlite::memory:' },
+      auditTrail: { connectionString: 'sqlite::memory:', redact },
       forestAdminClient: {
         subscribeToServerEvents: jest.fn(),
         onRefreshCustomizations: jest.fn(),
@@ -233,7 +233,8 @@ describe('RpcAgent audit trail', () => {
 
       return dataSource;
     });
-    agent.customizeCollection('accounts', accounts =>
+    agent.customizeCollection('accounts', accounts => {
+      if (renameStatus) accounts.renameField('status', 'state');
       accounts.addAction('Suspend', {
         scope: 'Global',
         execute: async context =>
@@ -243,8 +244,8 @@ describe('RpcAgent audit trail', () => {
             before: { status: 'active' },
             after: { status: 'suspended' },
           }),
-      }),
-    );
+      });
+    });
     await agent.start();
 
     return { accounts: agent.dataSource.getCollection('accounts'), logger, store };
@@ -269,6 +270,22 @@ describe('RpcAgent audit trail', () => {
     ]);
   });
 
+  it('redacts and stores a renamed field under its name before the rename', async () => {
+    const { accounts, store } = await setup({
+      redact: { accounts: ['status'] },
+      renameStatus: true,
+    });
+
+    await accounts.execute(caller, 'Suspend', {}, new Filter({}));
+
+    expect(store.insertPendingBatch).toHaveBeenCalledWith([
+      expect.objectContaining({
+        previousValues: { status: '[redacted]' },
+        newValues: { status: '[redacted]' },
+      }),
+    ]);
+  });
+
   it('does not store the creates, updates and deletes, and says so at startup', async () => {
     const { accounts, logger, store } = await setup();
 
@@ -279,6 +296,10 @@ describe('RpcAgent audit trail', () => {
     expect(store.insertPendingBatch).not.toHaveBeenCalled();
     expect(logger).toHaveBeenCalledWith(
       'Info',
+      expect.stringContaining('including the writes made by its own smart actions'),
+    );
+    expect(logger).toHaveBeenCalledWith(
+      'Info',
       expect.stringContaining('Set auditTrail on the gateway'),
     );
   });
@@ -286,6 +307,6 @@ describe('RpcAgent audit trail', () => {
   it('fails to start when the store can not be prepared', async () => {
     const init = jest.fn().mockRejectedValue(new Error('database is down'));
 
-    await expect(setup(init)).rejects.toThrow('database is down');
+    await expect(setup({ init })).rejects.toThrow('database is down');
   });
 });

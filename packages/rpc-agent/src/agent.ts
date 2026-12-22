@@ -66,7 +66,7 @@ export default class RpcAgent<S extends TSchema = TSchema> extends Agent<S> {
     this.options.logger(
       'Info',
       'Audit trail: this RPC agent only stores the changes declared with ' +
-        'context.auditTrail.record(). ' +
+        'context.auditTrail.record(), including the writes made by its own smart actions. ' +
         'Set auditTrail on the gateway to audit the creates, updates and deletes it sends.',
     );
   }
